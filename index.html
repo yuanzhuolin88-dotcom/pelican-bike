@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>鹈鹕骑自行车</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #8fd3ff; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc8ff"/>
+      <stop offset="1" stop-color="#ffe9c4"/>
+    </linearGradient>
+    <radialGradient id="sunGlow">
+      <stop offset="0.55" stop-color="#ffd95e"/>
+      <stop offset="1" stop-color="#ffd95e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="660" cy="90" r="80" fill="url(#sunGlow)"/>
+  <circle cx="660" cy="90" r="40" fill="#ffd95e"/>
+  <g id="clouds"></g>
+  <path id="hillsFar" fill="#a8d995"/>
+  <path id="hillsNear" fill="#7cc06a"/>
+  <g id="trees"></g>
+  <rect y="430" width="800" height="70" fill="#5a5a60"/>
+  <rect y="428" width="800" height="5" fill="#c9c2a8"/>
+  <line id="dash" x1="0" y1="468" x2="800" y2="468" stroke="#f4f4f4" stroke-width="5" stroke-dasharray="40 30"/>
+  <g id="speedLines" stroke="#ffffff" stroke-width="3" stroke-linecap="round"></g>
+  <ellipse cx="400" cy="452" rx="190" ry="7" fill="rgba(0,0,0,0.25)"/>
+
+  <!-- Far leg and crank (behind the bike) -->
+  <line id="crankFar" x1="400" y1="380" x2="400" y2="380" stroke="#666" stroke-width="5" stroke-linecap="round"/>
+  <path id="legFar" fill="none" stroke="#c9772c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="footFar" fill="#c9772c"/>
+
+  <!-- Wheels -->
+  <g>
+    <circle cx="280" cy="380" r="70" fill="none" stroke="#222" stroke-width="8"/>
+    <circle cx="280" cy="380" r="64" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+    <g id="spokesRear" stroke="#bbb" stroke-width="1.5"></g>
+    <circle cx="280" cy="380" r="6" fill="#444"/>
+  </g>
+  <g>
+    <circle cx="520" cy="380" r="70" fill="none" stroke="#222" stroke-width="8"/>
+    <circle cx="520" cy="380" r="64" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+    <g id="spokesFront" stroke="#bbb" stroke-width="1.5"></g>
+    <circle cx="520" cy="380" r="6" fill="#444"/>
+  </g>
+
+  <!-- Chain -->
+  <path id="chain" d="M400 364 L280 372 M400 396 L280 388" stroke="#555" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+  <circle cx="280" cy="380" r="8" fill="none" stroke="#777" stroke-width="3"/>
+
+  <!-- Frame -->
+  <g fill="none" stroke="#e23d5a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 380 L400 380 L372 272 Z"/>
+    <path d="M372 272 L500 262 L507 292 L400 380"/>
+    <path d="M507 292 L520 380"/>
+    <path d="M500 262 L497 240 L480 245" stroke-width="6"/>
+  </g>
+  <line x1="372" y1="272" x2="368" y2="258" stroke="#999" stroke-width="5"/>
+  <path d="M345 256 Q368 248 390 256 Q368 266 345 256 Z" fill="#2a2a2a"/>
+  <line x1="480" y1="245" x2="470" y2="248" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="400" cy="380" r="17" fill="none" stroke="#888" stroke-width="3"/>
+  <g id="chainring"><circle cx="400" cy="380" r="11" fill="none" stroke="#aaa" stroke-width="2" stroke-dasharray="3 3"/></g>
+
+  <!-- Pelican -->
+  <g id="pelican">
+    <!-- scarf tail -->
+    <path id="scarf" fill="#2f7de1" stroke="#1c4f94" stroke-width="1.5"/>
+    <!-- tail -->
+    <path d="M326 240 L284 222 L294 246 L280 262 L328 262 Z" fill="#ddd8cc" stroke="#4a4a4a" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- body -->
+    <path d="M325 250 C325 205 380 195 425 210 C458 222 458 272 430 290 C400 308 338 300 325 250 Z" fill="#f7f4ec" stroke="#4a4a4a" stroke-width="2.5"/>
+    <!-- neck -->
+    <path d="M418 224 C445 200 440 165 456 140" fill="none" stroke="#4a4a4a" stroke-width="29" stroke-linecap="round"/>
+    <path d="M418 224 C445 200 440 165 456 140" fill="none" stroke="#f7f4ec" stroke-width="24" stroke-linecap="round"/>
+    <!-- scarf wrap -->
+    <path d="M424 196 Q440 206 452 196 L450 208 Q438 218 422 208 Z" fill="#2f7de1" stroke="#1c4f94" stroke-width="1.5"/>
+    <!-- head -->
+    <g id="head">
+      <path d="M446 112 C430 98 424 108 414 96 C426 112 430 120 442 124" fill="#f3dc8a" stroke="#b8963a" stroke-width="1.2"/>
+      <circle cx="462" cy="128" r="22" fill="#f7f4ec" stroke="#4a4a4a" stroke-width="2.5"/>
+      <g id="pouch">
+        <path d="M482 138 C520 142 575 148 622 152 C590 180 540 202 500 187 C488 180 482 160 482 138 Z" fill="#ef8f4a" stroke="#8a4a14" stroke-width="1.5"/>
+      </g>
+      <path d="M478 119 C520 121 580 131 628 145 C634 147 632 153 624 153 C575 148 520 142 480 139 Z" fill="#f4b942" stroke="#8a5a14" stroke-width="1.5"/>
+      <path d="M624 146 q12 2 5 12" fill="none" stroke="#8a5a14" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M484 128 C530 133 580 140 616 148" fill="none" stroke="#c78b25" stroke-width="1"/>
+      <circle cx="470" cy="122" r="6.5" fill="#ffd2c2"/>
+      <g id="eye">
+        <circle cx="470" cy="122" r="4" fill="#1a1a1a"/>
+        <circle cx="471.5" cy="120.5" r="1.3" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Near crank and leg -->
+  <line id="crankNear" x1="400" y1="380" x2="400" y2="380" stroke="#999" stroke-width="5" stroke-linecap="round"/>
+  <rect id="pedalNear" width="16" height="5" rx="2" fill="#333"/>
+  <path id="legNear" fill="none" stroke="#f08a2c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path id="footNear" fill="#f08a2c"/>
+
+  <!-- Near wing gripping the handlebar -->
+  <g id="wing">
+    <path d="M350 230 C380 205 430 210 455 230 C468 240 476 244 484 247 C474 255 460 258 446 262 C430 276 395 286 360 278 C344 270 340 250 350 230 Z" fill="#e9e4d8" stroke="#4a4a4a" stroke-width="2.5"/>
+    <path d="M362 278 L346 292 L374 284 L362 298 L392 284 L384 296 L412 280" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M372 240 C395 230 420 232 440 244" fill="none" stroke="#bdb6a4" stroke-width="2"/>
+  </g>
+</svg>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// Spokes
+[["spokesRear", 280], ["spokesFront", 520]].forEach(([id, cx]) => {
+  for (let i = 0; i < 18; i++) {
+    const a = i / 18 * Math.PI * 2;
+    el("line", { x1: cx, y1: 380, x2: cx + Math.cos(a) * 64, y2: 380 + Math.sin(a) * 64 }, $(id));
+  }
+});
+
+// Clouds
+const clouds = [];
+[[80, 70, 1], [330, 50, 0.8], [560, 140, 0.6], [820, 90, 1.1]].forEach(([x, y, s]) => {
+  const g = el("g", { fill: "#fff", opacity: 0.9 }, $("clouds"));
+  [[0, 0, 26], [28, -10, 30], [58, 2, 24], [30, 10, 24]].forEach(([dx, dy, r]) => el("circle", { cx: dx, cy: dy, r }, g));
+  clouds.push({ g, x, y, s });
+});
+
+// Trees
+const trees = [];
+for (let i = 0; i < 7; i++) {
+  const g = el("g", {}, $("trees"));
+  el("rect", { x: -5, y: -40, width: 10, height: 40, fill: "#7a5230" }, g);
+  el("circle", { cx: 0, cy: -55, r: 26, fill: i % 2 ? "#3f9a4a" : "#4daf55" }, g);
+  el("circle", { cx: -14, cy: -42, r: 16, fill: "#3a8c44" }, g);
+  el("circle", { cx: 14, cy: -44, r: 17, fill: "#46a24f" }, g);
+  trees.push({ g, base: i * 180 + 40, sc: 0.8 + (i % 3) * 0.15 });
+}
+
+// Speed lines
+const lines = [];
+for (let i = 0; i < 5; i++) {
+  lines.push({ l: el("line", {}, $("speedLines")), y: 200 + i * 45, off: i * 0.37 });
+}
+
+// Hills (two periods so they can scroll seamlessly)
+function hillPath(base, amp, period, phase) {
+  let d = `M0 430 L0 ${base}`;
+  for (let x = 0; x <= 1600; x += 20) {
+    d += ` L${x} ${base - amp * (0.6 * Math.sin(x / period * Math.PI * 2 + phase) + 0.4 * Math.sin(x / period * Math.PI * 4 + phase * 2))}`;
+  }
+  return d + " L1600 430 Z";
+}
+$("hillsFar").setAttribute("d", hillPath(340, 40, 400, 0.5));
+$("hillsNear").setAttribute("d", hillPath(390, 25, 266.67, 2));
+
+// Two-bone leg IK, knee bends forward
+const L1 = 62, L2 = 62;
+function leg(hx, hy, fx, fy) {
+  const dx = fx - hx, dy = fy - hy;
+  const d = Math.min(Math.hypot(dx, dy), L1 + L2 - 0.01);
+  const th = Math.atan2(dy, dx);
+  const ph = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d));
+  return [hx + Math.cos(th - ph) * L1, hy + Math.sin(th - ph) * L1];
+}
+function foot(fx, fy) {
+  return `M${fx - 6} ${fy} L${fx + 16} ${fy - 2} L${fx + 13} ${fy + 4} L${fx + 7} ${fy + 2} L${fx + 3} ${fy + 6} L${fx - 4} ${fy + 4} Z`;
+}
+
+const mod = (a, n) => ((a % n) + n) % n;
+const SPEED = 170, CX = 400, CY = 380, CR = 28;
+let t0 = null;
+
+function frame(ts) {
+  if (t0 === null) t0 = ts;
+  const t = (ts - t0) / 1000;
+  const dist = t * SPEED;
+  const wheelDeg = dist / 70 * 180 / Math.PI;
+  const crank = dist / 70 / 1.8;
+  const bob = Math.sin(crank * 2) * 2.2;
+
+  $("spokesRear").setAttribute("transform", `rotate(${wheelDeg} 280 380)`);
+  $("spokesFront").setAttribute("transform", `rotate(${wheelDeg} 520 380)`);
+  $("chainring").setAttribute("transform", `rotate(${crank * 180 / Math.PI} 400 380)`);
+  $("chain").setAttribute("stroke-dashoffset", -dist * 0.4);
+  $("dash").setAttribute("stroke-dashoffset", dist);
+
+  // Scenery parallax
+  $("hillsFar").setAttribute("transform", `translate(${-mod(dist * 0.15, 800)} 0)`);
+  $("hillsNear").setAttribute("transform", `translate(${-mod(dist * 0.35, 800)} 0)`);
+  clouds.forEach(c => c.g.setAttribute("transform", `translate(${mod(c.x - dist * 0.06, 1000) - 100} ${c.y}) scale(${c.s})`));
+  trees.forEach(tr => tr.g.setAttribute("transform", `translate(${mod(tr.base - dist * 0.7, 1260) - 140} 430) scale(${tr.sc})`));
+  lines.forEach(s => {
+    const p = mod(t * 1.6 + s.off, 1);
+    const x = 250 - p * 200;
+    s.l.setAttribute("x1", x); s.l.setAttribute("x2", x - 40 - p * 30);
+    s.l.setAttribute("y1", s.y); s.l.setAttribute("y2", s.y);
+    s.l.setAttribute("opacity", Math.sin(p * Math.PI) * 0.7);
+  });
+
+  // Pelican body bob and head motion
+  $("pelican").setAttribute("transform", `translate(0 ${bob})`);
+  $("wing").setAttribute("transform", `translate(0 ${bob * 0.6}) rotate(${Math.sin(crank * 2) * 1.2} 350 240)`);
+  const headTilt = Math.sin(crank * 2 + 0.8) * 3;
+  $("head").setAttribute("transform", `rotate(${headTilt} 456 140) translate(0 ${Math.sin(crank * 2 + 0.5) * 1.5})`);
+  const jiggle = 1 + Math.sin(crank * 4) * 0.06;
+  $("pouch").setAttribute("transform", `translate(0 140) scale(1 ${jiggle}) translate(0 -140)`);
+  const blink = mod(t, 3.2) < 0.12 ? 0.1 : 1;
+  $("eye").setAttribute("transform", `translate(0 122) scale(1 ${blink}) translate(0 -122)`);
+
+  // Scarf flutter
+  const w1 = Math.sin(t * 9) * 6, w2 = Math.sin(t * 9 + 1.5) * 9;
+  $("scarf").setAttribute("d",
+    `M426 200 C400 ${196 + w1} 380 ${190 + w2} 352 ${186 + w2} L350 ${198 + w2} C376 ${204 + w1} 400 ${212 + w1} 424 210 Z`);
+
+  // Legs and pedals
+  [["Near", crank, 392, 285], ["Far", crank + Math.PI, 385, 283]].forEach(([s, a, hx, hy]) => {
+    const fx = CX + Math.cos(a) * CR, fy = CY + Math.sin(a) * CR;
+    hy += bob;
+    const [kx, ky] = leg(hx, hy, fx, fy - 4);
+    $("leg" + s).setAttribute("d", `M${hx} ${hy} L${kx} ${ky} L${fx} ${fy - 4}`);
+    $("foot" + s).setAttribute("d", foot(fx, fy - 4));
+    const c = $("crank" + s);
+    c.setAttribute("x2", fx); c.setAttribute("y2", fy);
+    if (s === "Near") { $("pedalNear").setAttribute("x", fx - 8); $("pedalNear").setAttribute("y", fy - 2); }
+  });
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
